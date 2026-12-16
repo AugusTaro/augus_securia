@@ -7,7 +7,7 @@
 ## 1. サイト構成・設計方針
 
 - **フレームワーク:** Astro（SSG `output: 'static'`）
-- **スタイリング:** Tailwind CSS v4（`@tailwindcss/vite` + `@tailwindcss/typography`）。技術ドキュメント風の落ち着いたスレート基調（ライト / ダーク対応）を維持し、過度な装飾や煽り表現を排する。
+- **スタイリング:** Tailwind CSS v4（`@tailwindcss/vite` + `@tailwindcss/typography`）。純白（`#ffffff`）キャンバス・ニュートラルな墨色テキスト・極細ヘアライン・余白重視のミニマルなエディトリアルUIを維持し、過度なカード装飾や煽り表現を排する。
 - **コンテンツ管理:** 完全 Git 管理（CMS 不使用）。`src/content.config.ts` の Zod スキーマで厳格に検証する。
   - **大規模インシデント企業ランキング（ストック型・組織軸）:**
     - 国内 Top 10: `src/content/incidents/domestic.json`

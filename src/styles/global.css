@@ -1,15 +1,24 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --font-sans: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Geist", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-layer: #eeeeee;
+  --color-ink-strong: #131313;
+  --color-ink-body: #373737;
+  --color-ink-sub: #696969;
+  --color-ink-soft: #9b9b9b;
+  --color-accent: #2e7cfa;
+  --color-accent-strong: #0f6dff;
 }
 
 @layer base {
   html {
+    color-scheme: light;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -17,45 +26,102 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-strong);
     font-feature-settings: "palt" 1;
   }
 }
 
-/* Editorial styling for daily security news Markdown bodies */
+/* Editorial prose styling modeled on clean long-form technical writing */
 .article-prose {
-  @apply prose prose-slate dark:prose-invert max-w-none;
+  color: var(--color-ink-body);
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
 }
 
 .article-prose h2 {
-  @apply mt-8 mb-3 flex items-center gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+  margin-top: 2.5rem;
+  margin-bottom: 0.875rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-strong);
 }
 
 .article-prose h2:first-child {
-  @apply mt-0;
+  margin-top: 0;
+}
+
+.article-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--color-ink-strong);
 }
 
 .article-prose p {
-  @apply text-[15px] leading-relaxed text-slate-700 dark:text-slate-300;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.article-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
 }
 
 .article-prose ul {
-  @apply my-3 space-y-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300;
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  margin-bottom: 0.375rem;
 }
 
 .article-prose a {
-  @apply text-teal-700 dark:text-teal-400 underline decoration-teal-700/30 dark:decoration-teal-400/30 underline-offset-4 hover:decoration-teal-700 dark:hover:decoration-teal-400;
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  transition: text-decoration-color 150ms ease;
+}
+
+.article-prose a:hover {
+  text-decoration-color: var(--color-accent);
 }
 
 .article-prose strong {
-  @apply font-semibold text-slate-900 dark:text-slate-100;
+  font-weight: 500;
+  color: var(--color-ink-strong);
 }
 
 .article-prose :not(pre) > code {
-  @apply rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[13px] font-normal text-slate-800 dark:text-slate-200;
+  border-radius: 4px;
+  background-color: var(--color-layer);
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-ink-strong);
 }
 
-.article-prose :not(pre) > code::before,
-.article-prose :not(pre) > code::after {
-  content: none;
+.article-prose blockquote {
+  margin: 1.5rem 0;
+  border-left: 2px solid rgba(0, 0, 0, 0.14);
+  padding-left: 1rem;
+  color: var(--color-ink-sub);
 }
