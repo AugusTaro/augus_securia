@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+html.v2-theme {
+  --v2-font-sans: "Geist", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --v2-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --v2-canvas: #ffffff;
+  --v2-surface: #f5f5f5;
+  --v2-layer: #eeeeee;
+  --v2-ink-strong: #131313;
+  --v2-ink-body: #373737;
+  --v2-ink-sub: #696969;
+  --v2-ink-soft: #9b9b9b;
+  --v2-accent: #2e7cfa;
+  color-scheme: light;
+  font-family: var(--v2-font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.v2-theme .font-mono {
+  font-family: var(--v2-font-mono);
+}
+
+html.v2-theme body {
+  background-color: var(--v2-canvas);
+  color: var(--v2-ink-strong);
+  font-feature-settings: "palt" 1;
+}
+
+.v2-article-prose {
+  color: var(--v2-ink-body);
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+.v2-article-prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.875rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--v2-ink-strong);
+}
+
+.v2-article-prose h2:first-child {
+  margin-top: 0;
+}
+
+.v2-article-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--v2-ink-strong);
+}
+
+.v2-article-prose p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.v2-article-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.v2-article-prose ul,
+.v2-article-prose ol {
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.v2-article-prose ul { list-style-type: disc; }
+.v2-article-prose ol { list-style-type: decimal; }
+.v2-article-prose li { margin-bottom: 0.375rem; }
+
+.v2-article-prose a {
+  color: var(--v2-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--v2-accent) 35%, transparent);
+  transition: text-decoration-color 150ms ease;
+}
+
+.v2-article-prose a:hover {
+  text-decoration-color: var(--v2-accent);
+}
+
+.v2-article-prose strong {
+  font-weight: 500;
+  color: var(--v2-ink-strong);
+}
+
+.v2-article-prose :not(pre) > code {
+  border-radius: 4px;
+  background-color: var(--v2-layer);
+  padding: 0.125rem 0.375rem;
+  font-family: var(--v2-font-mono);
+  font-size: 0.85em;
+  color: var(--v2-ink-strong);
+}
+
+.v2-article-prose blockquote {
+  margin: 1.5rem 0;
+  border-left: 2px solid rgba(0, 0, 0, 0.14);
+  padding-left: 1rem;
+  color: var(--v2-ink-sub);
+}

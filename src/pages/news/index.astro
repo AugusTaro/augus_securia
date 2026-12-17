@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsItem from '../../components/NewsItem.astro';
 import { NEWS_CATEGORIES } from '../../content.config';
 import { getSortedNews } from '../../lib/incidents';
+import { withBase } from '../../lib/paths';
 
 const allNews = await getSortedNews();
 const categoryCounts = Object.fromEntries(
@@ -15,56 +16,65 @@ const categoryCounts = Object.fromEntries(
 
 <BaseLayout
   title="デイリーセキュリティニュース"
-  description="実害や社会的影響が大きいセキュリティ事案・実攻撃での悪用が確認された重大脆弱性のみを一次情報から厳選して掲載。"
+  description="実害や社会的影響が大きいセキュリティ事案・実攻撃での悪用が確認された重大脆弱性のみを一次情報から厳選して記録。"
   currentPath="/news/"
 >
-  <header class="max-w-2xl pb-10">
-    <h1 class="text-[28px] sm:text-[32px] font-medium leading-[1.3] tracking-[-0.02em] text-[#131313]">
+  <header class="border-b border-hairline pb-8">
+    <h1 class="text-[28px] sm:text-[32px] font-semibold leading-[1.3] text-ink-primary">
       デイリーセキュリティニュース
     </h1>
-    <p class="mt-3 text-[15px] leading-[1.8] text-[#696969]">
-      定例パッチ告知や未悪用のCVE単体レポートは除外し、実害が発生した事案・実攻撃での悪用が確認された影響の大きい事案のみを簡潔に記録しています。
+    <p class="mt-3 max-w-[42rem] text-base leading-[1.7] text-ink-secondary">
+      定例パッチ告知や未悪用のCVE単体レポートは除外し、実害が発生した事案・実攻撃での悪用が確認された影響の大きい事案のみを「起きたこと・原因・対策」の3見出しで簡潔に記録しています。
+    </p>
+    <p class="mt-4 text-xs text-ink-muted">
+      更新通知:
+      <a
+        href={withBase('/rss.xml')}
+        class="font-mono text-accent underline underline-offset-[3px] hover:text-accent-hover transition-colors duration-150 ease-out"
+      >
+        RSS フィード (/rss.xml)
+      </a>
     </p>
   </header>
 
-  <!-- Quiet Pill Category Filter -->
-  <div class="flex flex-wrap items-center gap-2 pb-6 border-b border-black/[0.08]" role="group" aria-label="カテゴリ絞り込み">
+  <!-- Progressive-enhancement rectangular DADS category filter (2px radius, line-height 1.0) -->
+  <div class="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="カテゴリ絞り込み">
     <button
       type="button"
       data-filter="all"
       aria-pressed="true"
-      class="category-filter inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] transition-colors cursor-pointer bg-[#131313] text-white"
+      class="category-filter inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-xs font-medium leading-none cursor-pointer border-ink-primary bg-ink-primary text-surface transition-colors duration-150 ease-out"
     >
       <span>すべて</span>
-      <span class="font-mono text-[11px] opacity-70 tabular-nums">{allNews.length}</span>
+      <span class="font-mono tabular-nums">{allNews.length}</span>
     </button>
     {NEWS_CATEGORIES.map((category) => (
       <button
         type="button"
         data-filter={category}
         aria-pressed="false"
-        class="category-filter inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] transition-colors cursor-pointer bg-[#f5f5f5] text-[#696969] hover:bg-[#eeeeee] hover:text-[#131313]"
+        class="category-filter inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-xs font-medium leading-none cursor-pointer border-hairline bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink-primary transition-colors duration-150 ease-out"
       >
         <span>{category}</span>
-        <span class="font-mono text-[11px] opacity-70 tabular-nums">{categoryCounts[category]}</span>
+        <span class="font-mono tabular-nums text-ink-muted">{categoryCounts[category]}</span>
       </button>
     ))}
   </div>
 
-  <!-- News List -->
-  <section class="mt-1" aria-label="ニュース記事一覧">
-    <div id="news-list">
-      {allNews.length > 0 ? (
-        allNews.map((entry) => <NewsItem entry={entry} />)
-      ) : (
-        <p class="py-12 text-center text-[14px] text-[#9b9b9b]">
-          現在公開されているニュース記事はありません。
-        </p>
-      )}
-    </div>
+  <!-- Chronological News List -->
+  <section class="mt-6" aria-label="ニュース記事一覧">
+    {allNews.length > 0 ? (
+      <ol id="news-list" class="border-t border-hairline">
+        {allNews.map((entry) => <NewsItem entry={entry} />)}
+      </ol>
+    ) : (
+      <p class="border-t border-hairline py-10 text-sm text-ink-muted">
+        現在公開されているニュース記事はありません。
+      </p>
+    )}
     <p
       id="news-empty-state"
-      class="hidden py-12 text-center text-[14px] text-[#9b9b9b]"
+      class="hidden border-t border-hairline py-10 text-sm text-ink-muted"
     >
       選択したカテゴリに該当する記事はまだありません。
     </p>
@@ -77,12 +87,13 @@ const categoryCounts = Object.fromEntries(
       const emptyState = document.getElementById('news-empty-state');
       const listBox = document.getElementById('news-list');
 
-      const activeClasses = ['bg-[#131313]', 'text-white'];
+      const activeClasses = ['border-ink-primary', 'bg-ink-primary', 'text-surface'];
       const inactiveClasses = [
-        'bg-[#f5f5f5]',
-        'text-[#696969]',
-        'hover:bg-[#eeeeee]',
-        'hover:text-[#131313]',
+        'border-hairline',
+        'bg-surface',
+        'text-ink-secondary',
+        'hover:border-hairline-strong',
+        'hover:text-ink-primary',
       ];
 
       buttons.forEach((btn) => {

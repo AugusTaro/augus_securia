@@ -1,0 +1,99 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/V2Layout.astro';
+import { getSortedNews } from '../../../lib/incidents';
+import { withBase, formatDate, getHostname } from '../../../lib/paths';
+
+export async function getStaticPaths() {
+  const entries = await getSortedNews();
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+}
+
+const { entry } = Astro.props;
+const { title, pubDate, organization, category, sourceUrl } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={title}
+  description={`${formatDate(pubDate)}公開・${category}：${title}`}
+  currentPath={`/v2/news/${entry.id}/`}
+>
+  <article class="mx-auto max-w-[700px]">
+    <!-- Back Link -->
+    <nav aria-label="パンくずリスト" class="mb-8">
+      <a
+        href={withBase('/v2/news/')}
+        class="text-[13px] text-[#696969] transition-colors hover:text-[#131313]"
+      >
+        ← デイリーニュース
+      </a>
+    </nav>
+
+    <!-- Article Header -->
+    <header>
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#696969]">
+        <time
+          datetime={pubDate.toISOString()}
+          class="font-mono tabular-nums text-[#9b9b9b]"
+        >
+          {formatDate(pubDate)}
+        </time>
+        <span class="text-black/20">/</span>
+        <span>{category}</span>
+        {organization && (
+          <>
+            <span class="text-black/20">/</span>
+            <span>{organization}</span>
+          </>
+        )}
+      </div>
+
+      <h1 class="mt-4 text-[25px] sm:text-[30px] font-medium leading-[1.35] tracking-[-0.02em] text-[#131313]">
+        {title}
+      </h1>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2">
+        <a
+          href={sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-full bg-[#eeeeee] px-3.5 py-1.5 text-[12px] text-[#373737] transition-colors hover:bg-[#e3e3e3] hover:text-[#131313]"
+        >
+          <span class="text-[#696969]">一次情報</span>
+          <span class="font-mono text-[#131313]">{getHostname(sourceUrl)} ↗</span>
+        </a>
+      </div>
+    </header>
+
+    <hr class="my-9 border-0 border-t border-black/[0.06]" />
+
+    <!-- Pure White Editorial Markdown Body -->
+    <div class="v2-article-prose">
+      <Content />
+    </div>
+
+    <!-- Footer Navigation -->
+    <footer class="mt-16 flex items-center justify-between border-t border-black/[0.06] pt-8 text-[13px] text-[#696969]">
+      <a
+        href={withBase('/v2/news/')}
+        class="transition-colors hover:text-[#131313]"
+      >
+        ← デイリーニュース一覧へ戻る
+      </a>
+      <a
+        href={withBase('/v2/')}
+        class="transition-colors hover:text-[#131313]"
+      >
+        トップ
+      </a>
+    </footer>
+  </article>
+</BaseLayout>

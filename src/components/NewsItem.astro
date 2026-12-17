@@ -10,34 +10,33 @@ const { entry } = Astro.props;
 const { title, pubDate, organization, category } = entry.data;
 ---
 
-<article
-  class="news-item border-b border-black/[0.06] last:border-b-0"
+<li
+  class="news-item border-b border-hairline py-4"
   data-category={category}
 >
-  <a
-    href={withBase(`/news/${entry.id}/`)}
-    class="group -mx-3 flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-[#fafafa] sm:flex-row sm:items-baseline sm:gap-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2e7cfa]/40"
-  >
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
     <time
       datetime={pubDate.toISOString()}
-      class="w-24 shrink-0 font-mono text-[13px] tabular-nums text-[#9b9b9b]"
+      class="w-28 shrink-0 font-mono text-sm tabular-nums leading-[1.35] text-ink-muted"
     >
       {formatDate(pubDate)}
     </time>
 
     <div class="min-w-0 flex-1">
-      <h3 class="text-[15px] font-normal leading-[1.6] text-[#131313] transition-colors group-hover:text-[#0f6dff]">
+      <a
+        href={withBase(`/news/${entry.id}/`)}
+        class="text-base font-medium leading-[1.5] text-ink-primary underline decoration-hairline-strong underline-offset-[3px] hover:text-accent hover:decoration-accent transition-colors duration-150 ease-out"
+      >
         {title}
-      </h3>
-      {organization && (
-        <p class="mt-0.5 text-[12px] text-[#9b9b9b]">
-          {organization}
-        </p>
-      )}
+      </a>
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-none text-ink-secondary">
+        <span class="inline-block rounded-sm border border-hairline bg-surface-subtle px-2 py-1 leading-none text-ink-secondary">
+          {category}
+        </span>
+        {organization && (
+          <span class="text-ink-muted">{organization}</span>
+        )}
+      </div>
     </div>
-
-    <span class="self-start shrink-0 rounded-full bg-[#f5f5f5] px-2.5 py-0.5 text-[12px] text-[#696969] sm:self-auto">
-      {category}
-    </span>
-  </a>
-</article>
+  </div>
+</li>

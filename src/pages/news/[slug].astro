@@ -26,73 +26,75 @@ const { Content } = await render(entry);
   description={`${formatDate(pubDate)}公開・${category}：${title}`}
   currentPath={`/news/${entry.id}/`}
 >
-  <article class="mx-auto max-w-[700px]">
-    <!-- Back Link -->
-    <nav aria-label="パンくずリスト" class="mb-8">
-      <a
-        href={withBase('/news/')}
-        class="text-[13px] text-[#696969] transition-colors hover:text-[#131313]"
-      >
-        ← デイリーニュース
+  <article class="max-w-[46rem]">
+    <!-- Breadcrumb -->
+    <nav aria-label="パンくずリスト" class="mb-6 flex flex-wrap items-baseline gap-2 text-xs text-ink-muted">
+      <a href={withBase('/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">
+        トップ
+      </a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase('/news/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">
+        デイリーニュース
       </a>
     </nav>
 
-    <!-- Article Header -->
+    <!-- Document Header -->
     <header>
-      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#696969]">
-        <time
-          datetime={pubDate.toISOString()}
-          class="font-mono tabular-nums text-[#9b9b9b]"
-        >
-          {formatDate(pubDate)}
-        </time>
-        <span class="text-black/20">/</span>
-        <span>{category}</span>
-        {organization && (
-          <>
-            <span class="text-black/20">/</span>
-            <span>{organization}</span>
-          </>
-        )}
-      </div>
-
-      <h1 class="mt-4 text-[25px] sm:text-[30px] font-medium leading-[1.35] tracking-[-0.02em] text-[#131313]">
+      <h1 class="text-[24px] sm:text-[30px] font-semibold leading-[1.35] text-ink-primary">
         {title}
       </h1>
 
-      <div class="mt-5 flex flex-wrap items-center gap-2">
-        <a
-          href={sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-full bg-[#eeeeee] px-3.5 py-1.5 text-[12px] text-[#373737] transition-colors hover:bg-[#e3e3e3] hover:text-[#131313]"
-        >
-          <span class="text-[#696969]">一次情報</span>
-          <span class="font-mono text-[#131313]">{getHostname(sourceUrl)} ↗</span>
-        </a>
-      </div>
+      <dl class="mt-6 divide-y divide-hairline border-y border-hairline bg-surface-subtle text-sm">
+        <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+          <dt class="text-xs font-semibold text-ink-muted">公開日</dt>
+          <dd class="font-mono tabular-nums text-ink-primary">
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          </dd>
+        </div>
+        <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+          <dt class="text-xs font-semibold text-ink-muted">カテゴリ</dt>
+          <dd class="text-ink-primary">{category}</dd>
+        </div>
+        {organization && (
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+            <dt class="text-xs font-semibold text-ink-muted">対象組織</dt>
+            <dd class="text-ink-primary">{organization}</dd>
+          </div>
+        )}
+        <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+          <dt class="text-xs font-semibold text-ink-muted">一次情報</dt>
+          <dd>
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-accent underline underline-offset-[3px] hover:text-accent-hover break-all transition-colors duration-150 ease-out"
+            >
+              {getHostname(sourceUrl)} ({sourceUrl})
+            </a>
+          </dd>
+        </div>
+      </dl>
     </header>
 
-    <hr class="my-9 border-0 border-t border-black/[0.06]" />
-
-    <!-- Pure White Editorial Markdown Body -->
-    <div class="article-prose">
+    <!-- Markdown Body (## 起きたこと / ## 原因 / ## 対策) -->
+    <div class="document-prose mt-10">
       <Content />
     </div>
 
     <!-- Footer Navigation -->
-    <footer class="mt-16 flex items-center justify-between border-t border-black/[0.06] pt-8 text-[13px] text-[#696969]">
+    <footer class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6 text-sm">
       <a
         href={withBase('/news/')}
-        class="transition-colors hover:text-[#131313]"
+        class="text-accent underline underline-offset-[3px] hover:text-accent-hover transition-colors duration-150 ease-out"
       >
         ← デイリーニュース一覧へ戻る
       </a>
       <a
         href={withBase('/')}
-        class="transition-colors hover:text-[#131313]"
+        class="text-ink-secondary underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out"
       >
-        トップ
+        トップページ
       </a>
     </footer>
   </article>

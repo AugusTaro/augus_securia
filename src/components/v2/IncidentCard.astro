@@ -1,0 +1,45 @@
+---
+import type { IncidentRecord } from '../../lib/incidents';
+import { withBase, formatDate } from '../../lib/paths';
+
+interface Props {
+  incident: IncidentRecord;
+}
+
+const { incident } = Astro.props;
+const rankLabel = String(incident.rank).padStart(2, '0');
+---
+
+<a
+  href={withBase(`/v2/incidents/${incident.id}/`)}
+  class="group block border-b border-black/[0.06] last:border-b-0 -mx-3 px-3 py-5 transition-colors hover:bg-[#fafafa] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2e7cfa]/40"
+>
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+    <span
+      class="w-7 shrink-0 font-mono text-[13px] tabular-nums text-[#9b9b9b]"
+      aria-label={`順位 ${incident.rank}位`}
+    >
+      {rankLabel}
+    </span>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h3 class="text-[16px] font-medium tracking-[-0.01em] text-[#131313] transition-colors group-hover:text-[#0f6dff]">
+          {incident.organization}
+        </h3>
+        <span class="rounded-full bg-[#f5f5f5] px-2.5 py-0.5 text-[12px] text-[#696969]">
+          {incident.sector}
+        </span>
+      </div>
+
+      <p class="mt-1.5 text-[14px] leading-[1.7] text-[#696969]">
+        {incident.catchcopy}
+      </p>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-3 pt-1 font-mono text-[12px] tabular-nums text-[#9b9b9b] sm:flex-col sm:items-end sm:gap-1 sm:pt-0">
+      <span class="text-[#696969]">{incident.cases.length}件</span>
+      <span>{formatDate(incident.updatedAt)}</span>
+    </div>
+  </div>
+</a>

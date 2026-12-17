@@ -10,20 +10,20 @@ interface Props {
 
 const {
   title,
-  description = '一次情報（企業公式発表・JPCERT/CC・IPA等）をベースにした、落ち着いたトーンの大規模インシデント記録とデイリーセキュリティニュース。',
+  description = '一次情報（企業公式発表・JPCERT/CC・IPA・総務省・SEC等）をもとに、大規模セキュリティインシデントと日々の重要事案を淡々と記録するドキュメントアーカイブ。',
   currentPath = '/',
 } = Astro.props;
 
 const siteName = 'Securia';
 const fullTitle =
   title === siteName
-    ? `${siteName} — セキュリティインシデント＆デイリーニュース`
+    ? `${siteName} — セキュリティインシデント記録`
     : `${title} — ${siteName}`;
 const canonicalUrl = Astro.site
   ? new URL(withBase(currentPath), Astro.site).toString()
   : undefined;
 
-const isRankingActive =
+const isIndexActive =
   currentPath === '/' || currentPath.startsWith('/incidents');
 const isNewsActive = currentPath.startsWith('/news');
 ---
@@ -51,72 +51,86 @@ const isNewsActive = currentPath.startsWith('/news');
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-[#131313] selection:bg-[#2e7cfa]/15 selection:text-[#131313]">
-    <header class="sticky top-0 z-30 border-b border-black/[0.06] bg-white/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[920px] items-center justify-between gap-6 px-5 sm:px-6">
-        <div class="flex items-center gap-6 sm:gap-8">
+  <body class="min-h-screen flex flex-col bg-canvas text-ink-primary">
+    <header class="border-b border-hairline bg-canvas">
+      <div class="mx-auto flex max-w-[60rem] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-5 py-4 sm:px-8">
+        <div class="flex items-baseline gap-3">
           <a
             href={withBase('/')}
-            class="text-[15px] font-semibold tracking-[-0.02em] text-[#131313] transition-opacity hover:opacity-75"
+            class="text-base font-semibold tracking-[0.01em] text-ink-primary no-underline hover:text-accent transition-colors duration-150 ease-out"
           >
             Securia
           </a>
-
-          <nav aria-label="メインナビゲーション" class="flex items-center gap-1">
-            <a
-              href={withBase('/')}
-              class:list={[
-                'rounded-full px-3 py-1.5 text-[14px] transition-colors',
-                isRankingActive
-                  ? 'text-[#131313] font-medium'
-                  : 'text-[#696969] hover:bg-[#f5f5f5] hover:text-[#131313]',
-              ]}
-            >
-              ランキング
-            </a>
-            <a
-              href={withBase('/news/')}
-              class:list={[
-                'rounded-full px-3 py-1.5 text-[14px] transition-colors',
-                isNewsActive
-                  ? 'text-[#131313] font-medium'
-                  : 'text-[#696969] hover:bg-[#f5f5f5] hover:text-[#131313]',
-              ]}
-            >
-              ニュース
-            </a>
-          </nav>
+          <span class="hidden sm:inline text-xs text-ink-muted">
+            セキュリティインシデント記録
+          </span>
         </div>
 
-        <a
-          href={withBase('/rss.xml')}
-          class="inline-flex h-8 items-center rounded-full bg-[#eeeeee] px-3.5 text-[12px] font-mono text-[#373737] transition-colors hover:bg-[#e3e3e3] hover:text-[#131313]"
-        >
-          RSS
-        </a>
+        <nav aria-label="主要ナビゲーション" class="flex items-baseline gap-6 text-sm leading-none">
+          <a
+            href={withBase('/')}
+            aria-current={isIndexActive ? 'page' : undefined}
+            class:list={[
+              'underline-offset-[4px] decoration-1 transition-colors duration-150 ease-out',
+              isIndexActive
+                ? 'font-semibold text-ink-primary underline'
+                : 'text-ink-secondary hover:text-accent hover:underline',
+            ]}
+          >
+            インシデント台帳
+          </a>
+          <a
+            href={withBase('/news/')}
+            aria-current={isNewsActive ? 'page' : undefined}
+            class:list={[
+              'underline-offset-[4px] decoration-1 transition-colors duration-150 ease-out',
+              isNewsActive
+                ? 'font-semibold text-ink-primary underline'
+                : 'text-ink-secondary hover:text-accent hover:underline',
+            ]}
+          >
+            デイリーニュース
+          </a>
+          <a
+            href={withBase('/rss.xml')}
+            class="font-mono text-xs text-ink-secondary underline underline-offset-[4px] decoration-1 hover:text-accent transition-colors duration-150 ease-out"
+          >
+            RSS
+          </a>
+        </nav>
       </div>
     </header>
 
-    <main class="flex-1 mx-auto w-full max-w-[920px] px-5 pt-12 pb-24 sm:px-6 sm:pt-16 sm:pb-32">
+    <main class="flex-1 mx-auto w-full max-w-[60rem] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
       <slot />
     </main>
 
-    <footer class="border-t border-black/[0.06]">
-      <div class="mx-auto flex max-w-[920px] flex-col gap-5 px-5 py-10 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
-        <div class="max-w-lg space-y-1.5">
-          <p class="text-[13px] font-medium text-[#131313]">Securia</p>
-          <p class="text-[12px] leading-relaxed text-[#696969]">
-            企業公式発表・JPCERT/CC・IPA・CISA などの一次情報をもとに、事実と対策を淡々と記録するセキュリティアーカイブ。
-          </p>
-        </div>
-        <div class="flex items-center gap-5 text-[12px] text-[#696969]">
-          <a href={withBase('/')} class="transition-colors hover:text-[#131313]">ランキング</a>
-          <a href={withBase('/news/')} class="transition-colors hover:text-[#131313]">ニュース</a>
-          <a href={withBase('/rss.xml')} class="font-mono transition-colors hover:text-[#131313]">RSS</a>
+    <footer class="border-t border-hairline bg-canvas">
+      <div class="mx-auto max-w-[60rem] px-5 py-8 sm:px-8">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+          <div class="max-w-[42rem] space-y-1.5">
+            <p class="text-sm font-semibold text-ink-primary">Securia</p>
+            <p class="text-xs leading-[1.7] text-ink-secondary">
+              企業公式発表・JPCERT/CC・IPA・総務省・SEC 等の一次情報をもとに、事実と対策を淡々と記録する静的ドキュメントアーカイブ。未公表事項の推測は行いません。
+            </p>
+          </div>
+          <div class="flex flex-col gap-2 text-xs text-ink-secondary sm:items-end">
+            <div class="flex items-center gap-4">
+              <a href={withBase('/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">インシデント台帳</a>
+              <a href={withBase('/news/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">デイリーニュース</a>
+              <a href={withBase('/rss.xml')} class="font-mono underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">RSS</a>
+            </div>
+            <p class="font-mono text-xs text-ink-muted">
+              デザイン比較:
+              <a href={withBase('/v1/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">v1</a>
+              /
+              <a href={withBase('/v2/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">v2</a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
