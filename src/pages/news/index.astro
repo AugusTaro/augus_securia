@@ -19,14 +19,14 @@ const categoryCounts = Object.fromEntries(
   description="実害や社会的影響が大きいセキュリティ事案・実攻撃での悪用が確認された重大脆弱性のみを一次情報から厳選して記録。"
   currentPath="/news/"
 >
-  <header class="border-b border-hairline pb-8">
-    <h1 class="text-[28px] sm:text-[32px] font-semibold leading-[1.3] text-ink-primary">
+  <header class="border-b border-hairline pb-10">
+    <h1 class="text-[2rem] sm:text-[2.25rem] font-bold leading-[1.4] tracking-[0.01em] text-ink-primary">
       デイリーセキュリティニュース
     </h1>
-    <p class="mt-3 max-w-[42rem] text-base leading-[1.7] text-ink-secondary">
+    <p class="mt-4 max-w-[44rem] text-[1.0625rem] leading-[1.7] text-ink-secondary">
       定例パッチ告知や未悪用のCVE単体レポートは除外し、実害が発生した事案・実攻撃での悪用が確認された影響の大きい事案のみを「起きたこと・原因・対策」の3見出しで簡潔に記録しています。
     </p>
-    <p class="mt-4 text-xs text-ink-muted">
+    <p class="mt-5 text-sm text-ink-muted">
       更新通知:
       <a
         href={withBase('/rss.xml')}
@@ -37,13 +37,13 @@ const categoryCounts = Object.fromEntries(
     </p>
   </header>
 
-  <!-- Progressive-enhancement rectangular DADS category filter (2px radius, line-height 1.0) -->
-  <div class="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="カテゴリ絞り込み">
+  <!-- Progressive-enhancement rectangular DADS category filter (oln-14N-100) -->
+  <div class="mt-8 flex flex-wrap items-center gap-2.5" role="group" aria-label="カテゴリ絞り込み">
     <button
       type="button"
       data-filter="all"
       aria-pressed="true"
-      class="category-filter inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-xs font-medium leading-none cursor-pointer border-ink-primary bg-ink-primary text-surface transition-colors duration-150 ease-out"
+      class="category-filter inline-flex items-center gap-1.5 rounded-sm border px-3.5 py-2.5 text-sm font-medium leading-none cursor-pointer border-ink-primary bg-ink-primary text-surface transition-colors duration-150 ease-out"
     >
       <span>すべて</span>
       <span class="font-mono tabular-nums">{allNews.length}</span>
@@ -53,7 +53,7 @@ const categoryCounts = Object.fromEntries(
         type="button"
         data-filter={category}
         aria-pressed="false"
-        class="category-filter inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-xs font-medium leading-none cursor-pointer border-hairline bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink-primary transition-colors duration-150 ease-out"
+        class="category-filter inline-flex items-center gap-1.5 rounded-sm border px-3.5 py-2.5 text-sm font-medium leading-none cursor-pointer border-hairline bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink-primary transition-colors duration-150 ease-out"
       >
         <span>{category}</span>
         <span class="font-mono tabular-nums text-ink-muted">{categoryCounts[category]}</span>
@@ -62,19 +62,19 @@ const categoryCounts = Object.fromEntries(
   </div>
 
   <!-- Chronological News List -->
-  <section class="mt-6" aria-label="ニュース記事一覧">
+  <section class="mt-7" aria-label="ニュース記事一覧">
     {allNews.length > 0 ? (
       <ol id="news-list" class="border-t border-hairline">
         {allNews.map((entry) => <NewsItem entry={entry} />)}
       </ol>
     ) : (
-      <p class="border-t border-hairline py-10 text-sm text-ink-muted">
+      <p class="border-t border-hairline py-10 text-base text-ink-muted">
         現在公開されているニュース記事はありません。
       </p>
     )}
     <p
       id="news-empty-state"
-      class="hidden border-t border-hairline py-10 text-sm text-ink-muted"
+      class="hidden border-t border-hairline py-10 text-base text-ink-muted"
     >
       選択したカテゴリに該当する記事はまだありません。
     </p>
