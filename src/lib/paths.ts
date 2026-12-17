@@ -11,16 +11,23 @@ export function withBase(path: string): string {
 }
 
 /**
- * Format a Date or YYYY-MM-DD string as YYYY.MM.DD for consistent technical display.
+ * Format a Date or partial/full ISO date string (YYYY, YYYY-MM, YYYY-MM-DD)
+ * without timezone shifting or fabricating missing month/day parts.
  */
 export function formatDate(input: Date | string): string {
+  if (typeof input === 'string') {
+    const trimmed = input.trim();
+    if (/^\d{4}(-\d{2}){0,2}$/.test(trimmed)) {
+      return trimmed;
+    }
+  }
   const date = input instanceof Date ? input : new Date(input);
   if (Number.isNaN(date.getTime())) {
     return String(input);
   }
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
 
