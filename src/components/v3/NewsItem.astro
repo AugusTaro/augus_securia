@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase, formatDate } from '../../lib/paths';
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+}
+
+const { entry } = Astro.props;
+const { title, pubDate, organization, category } = entry.data;
+---
+
+<li
+  class="news-item border-b border-hairline py-5"
+  data-category={category}
+>
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+    <time
+      datetime={pubDate.toISOString()}
+      class="w-32 shrink-0 font-mono text-[0.9375rem] tabular-nums leading-[1.5] text-ink-muted"
+    >
+      {formatDate(pubDate)}
+    </time>
+
+    <div class="min-w-0 flex-1">
+      <a
+        href={withBase(`/v3/news/${entry.id}/`)}
+        class="text-[1.0625rem] font-bold leading-[1.6] text-ink-primary underline decoration-hairline-strong underline-offset-[3px] hover:text-accent hover:decoration-accent transition-colors duration-150 ease-out"
+      >
+        {title}
+      </a>
+      <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm leading-none text-ink-secondary">
+        <span class="inline-block rounded-sm border border-hairline bg-surface-subtle px-2.5 py-1 leading-none text-ink-secondary">
+          {category}
+        </span>
+        {organization && (
+          <span class="text-ink-muted">{organization}</span>
+        )}
+      </div>
+    </div>
+  </div>
+</li>

@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../../layouts/V3Layout.astro';
+import NewsItem from '../../../components/v3/NewsItem.astro';
+import { NEWS_CATEGORIES } from '../../../content.config';
+import { getSortedNews } from '../../../lib/incidents';
+import { withBase } from '../../../lib/paths';
+
+const allNews = await getSortedNews();
+const categoryCounts = Object.fromEntries(
+  NEWS_CATEGORIES.map((category) => [
+    category,
+    allNews.filter((item) => item.data.category === category).length,
+  ])
+);
+---
+
+<BaseLayout
+  title="デイリーセキュリティニュース"
+  description="実害や社会的影響が大きいセキュリティ事案・実攻撃での悪用が確認された重大脆弱性のみを一次情報から厳選して記録。"
+  currentPath="/v3/news/"
+>
+  <header class="border-b border-hairline pb-10">
+    <h1 class="text-[2rem] sm:text-[2.25rem] font-bold leading-[1.4] tracking-[0.01em] text-ink-primary">
+      デイリーセキュリティニュース
+    </h1>
+    <p class="mt-4 max-w-[44rem] text-[1.0625rem] leading-[1.7] text-ink-secondary">
+      定例パッチ告知や未悪用のCVE単体レポートは除外し、実害が発生した事案・実攻撃での悪用が確認された影響の大きい事案のみを「起きたこと・原因・対策」の3見出しで簡潔に記録しています。
+    </p>
+    <p class="mt-5 text-sm text-ink-muted">
+      更新通知:
+      <a
+        href={withBase('/rss.xml')}
+        class="font-mono text-ink-primary underline decoration-hairline-strong underline-offset-[3px] hover:text-accent hover:decoration-accent transition-colors duration-150 ease-out"
+      >
+        RSS フィード (/rss.xml)
+      </a>
+    </p>
+  </header>
+
+  <!-- Progressive-enhancement rectangular DADS category filter (oln-14N-100) -->
+  <div class="mt-8 flex flex-wrap items-center gap-2.5" role="group" aria-label="カテゴリ絞り込み">
+    <button
+      type="button"
+      data-filter="all"
+      aria-pressed="true"
+      class="category-filter inline-flex items-center gap-1.5 rounded-sm border px-3.5 py-2.5 text-sm font-medium leading-none cursor-pointer border-ink-primary bg-ink-primary text-surface transition-colors duration-150 ease-out"
+    >
+      <span>すべて</span>
+      <span class="font-mono tabular-nums">{allNews.length}</span>
+    </button>
+    {NEWS_CATEGORIES.map((category) => (
+      <button
+        type="button"
+        data-filter={category}
+        aria-pressed="false"
+        class="category-filter inline-flex items-center gap-1.5 rounded-sm border px-3.5 py-2.5 text-sm font-medium leading-none cursor-pointer border-hairline bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink-primary transition-colors duration-150 ease-out"
+      >
+        <span>{category}</span>
+        <span class="font-mono tabular-nums text-ink-muted">{categoryCounts[category]}</span>
+      </button>
+    ))}
+  </div>
+
+  <!-- Chronological News List -->
+  <section class="mt-7" aria-label="ニュース記事一覧">
+    {allNews.length > 0 ? (
+      <ol id="news-list" class="border-t border-hairline">
+        {allNews.map((entry) => <NewsItem entry={entry} />)}
+      </ol>
+    ) : (
+      <p class="border-t border-hairline py-10 text-base text-ink-muted">
+        現在公開されているニュース記事はありません。
+      </p>
+    )}
+    <p
+      id="news-empty-state"
+      class="hidden border-t border-hairline py-10 text-base text-ink-muted"
+    >
+      選択したカテゴリに該当する記事はまだありません。
+    </p>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('.category-filter');
+      const items = document.querySelectorAll('#news-list .news-item');
+      const emptyState = document.getElementById('news-empty-state');
+      const listBox = document.getElementById('news-list');
+
+      const activeClasses = ['border-ink-primary', 'bg-ink-primary', 'text-surface'];
+      const inactiveClasses = [
+        'border-hairline',
+        'bg-surface',
+        'text-ink-secondary',
+        'hover:border-hairline-strong',
+        'hover:text-ink-primary',
+      ];
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter') || 'all';
+          buttons.forEach((other) => {
+            const isActive = other === btn;
+            other.setAttribute('aria-pressed', String(isActive));
+            if (isActive) {
+              other.classList.add(...activeClasses);
+              other.classList.remove(...inactiveClasses);
+            } else {
+              other.classList.remove(...activeClasses);
+              other.classList.add(...inactiveClasses);
+            }
+          });
+
+          let visibleCount = 0;
+          items.forEach((item) => {
+            const matches =
+              selected === 'all' || item.getAttribute('data-category') === selected;
+            item.classList.toggle('hidden', !matches);
+            if (matches) visibleCount += 1;
+          });
+
+          if (emptyState && listBox) {
+            emptyState.classList.toggle('hidden', visibleCount > 0);
+            listBox.classList.toggle('hidden', visibleCount === 0);
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

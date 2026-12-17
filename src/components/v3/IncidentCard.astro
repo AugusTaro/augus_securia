@@ -1,0 +1,46 @@
+---
+import type { IncidentRecord } from '../../lib/incidents';
+import { withBase, formatDate } from '../../lib/paths';
+
+interface Props {
+  incident: IncidentRecord;
+}
+
+const { incident } = Astro.props;
+const rankLabel = String(incident.rank).padStart(2, '0');
+---
+
+<tr class="border-b border-hairline bg-surface hover:bg-surface-subtle transition-colors duration-150 ease-out">
+  <td class="w-16 py-4 pl-4 pr-3 align-top font-mono text-base tabular-nums leading-[1.4] text-ink-muted">
+    {rankLabel}
+  </td>
+
+  <td class="py-4 px-3 align-top leading-[1.4]">
+    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+      <a
+        href={withBase(`/v3/incidents/${incident.id}/`)}
+        class="text-[1.0625rem] font-bold leading-[1.5] text-ink-primary underline decoration-hairline-strong underline-offset-[3px] hover:text-accent hover:decoration-accent transition-colors duration-150 ease-out"
+      >
+        {incident.organization}
+      </a>
+      <span class="sm:hidden inline-block rounded-sm border border-hairline bg-surface-subtle px-2 py-1 text-sm leading-none text-ink-secondary">
+        {incident.sector}
+      </span>
+    </div>
+    <p class="mt-2 max-w-[44rem] text-[0.9375rem] leading-[1.6] text-ink-secondary">
+      {incident.catchcopy}
+    </p>
+  </td>
+
+  <td class="hidden sm:table-cell w-48 py-4 px-3 align-top text-sm leading-[1.5] text-ink-secondary">
+    {incident.sector}
+  </td>
+
+  <td class="w-20 py-4 px-3 align-top text-right font-mono text-[0.9375rem] tabular-nums leading-[1.4] text-ink-secondary whitespace-nowrap">
+    {incident.cases.length}件
+  </td>
+
+  <td class="hidden md:table-cell w-32 py-4 pl-3 pr-4 align-top text-right font-mono text-sm tabular-nums leading-[1.4] text-ink-muted whitespace-nowrap">
+    {formatDate(incident.updatedAt)}
+  </td>
+</tr>

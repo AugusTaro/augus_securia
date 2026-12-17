@@ -48,12 +48,6 @@ const isNewsActive = currentPath.startsWith('/news');
       title={`${siteName} デイリーセキュリティニュース`}
       href={withBase('/rss.xml')}
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body class="min-h-screen flex flex-col bg-canvas text-ink-primary">
     <header class="border-b border-hairline bg-canvas">
@@ -129,6 +123,8 @@ const isNewsActive = currentPath.startsWith('/news');
               <a href={withBase('/v1/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">v1</a>
               /
               <a href={withBase('/v2/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">v2</a>
+              /
+              <a href={withBase('/v3/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">v3</a>
             </p>
           </div>
         </div>

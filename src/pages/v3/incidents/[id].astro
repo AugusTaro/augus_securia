@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../../layouts/V3Layout.astro';
+import {
+  getAllIncidents,
+  getDomesticIncidents,
+  getGlobalIncidents,
+  type IncidentRecord,
+} from '../../../lib/incidents';
+import { withBase, formatDate, getHostname } from '../../../lib/paths';
+
+export async function getStaticPaths() {
+  const allIncidents = await getAllIncidents();
+  return allIncidents.map((incident) => ({
+    params: { id: incident.id },
+    props: { incident },
+  }));
+}
+
+interface Props {
+  incident: IncidentRecord;
+}
+
+const { incident } = Astro.props;
+const siblings =
+  incident.region === 'domestic'
+    ? await getDomesticIncidents()
+    : await getGlobalIncidents();
+
+const currentIndex = siblings.findIndex((item) => item.id === incident.id);
+const prevOrg = currentIndex > 0 ? siblings[currentIndex - 1] : null;
+const nextOrg =
+  currentIndex >= 0 && currentIndex < siblings.length - 1
+    ? siblings[currentIndex + 1]
+    : null;
+
+const rankLabel = String(incident.rank).padStart(2, '0');
+const regionAnchor = incident.region === 'global' ? '/v3/#global' : '/v3/#domestic';
+const regionHeading =
+  incident.region === 'global' ? 'グローバル上位5組織' : '国内上位10組織';
+---
+
+<BaseLayout
+  title={`${incident.organization} のセキュリティインシデント`}
+  description={incident.impactSummary}
+  currentPath={`/v3/incidents/${incident.id}/`}
+>
+  <!-- Breadcrumb (DADS 14px minimum) -->
+  <nav aria-label="パンくずリスト" class="mb-8 flex flex-wrap items-baseline gap-2 text-sm text-ink-muted">
+    <a href={withBase('/v3/')} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">
+      トップ
+    </a>
+    <span aria-hidden="true">/</span>
+    <a href={withBase(regionAnchor)} class="underline underline-offset-[3px] hover:text-accent transition-colors duration-150 ease-out">
+      {regionHeading}
+    </a>
+    <span aria-hidden="true">/</span>
+    <span class="text-ink-secondary">{incident.organization}</span>
+  </nav>
+
+  <!-- Document Header -->
+  <header class="max-w-[50rem]">
+    <h1 class="text-[1.75rem] sm:text-[2.25rem] font-bold leading-[1.4] tracking-[0.01em] text-ink-primary">
+      {incident.organization}
+    </h1>
+    <p class="mt-4 max-w-[44rem] text-[1.0625rem] leading-[1.7] text-ink-secondary">
+      {incident.catchcopy}
+    </p>
+
+    <!-- Structured Metadata Ledger -->
+    <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-hairline bg-surface-subtle px-5 py-4 sm:grid-cols-4">
+      <div>
+        <dt class="text-sm text-ink-muted">区分・順位</dt>
+        <dd class="mt-1 font-mono text-base font-medium tabular-nums text-ink-primary">
+          {incident.region === 'global' ? 'グローバル' : '国内'} {rankLabel}位
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm text-ink-muted">業種</dt>
+        <dd class="mt-1 text-base text-ink-primary">{incident.sector}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-ink-muted">記録事案数</dt>
+        <dd class="mt-1 font-mono text-base font-medium tabular-nums text-ink-primary">
+          {incident.cases.length}件
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm text-ink-muted">最終更新</dt>
+        <dd class="mt-1 font-mono text-base tabular-nums text-ink-primary">
+          {formatDate(incident.updatedAt)}
+        </dd>
+      </div>
+    </dl>
+
+    <!-- Impact Summary -->
+    <section class="mt-10" aria-labelledby="impact-heading">
+      <h2 id="impact-heading" class="text-base font-bold text-ink-secondary">
+        インパクト要約
+      </h2>
+      <p class="mt-2.5 max-w-[44rem] border-l-2 border-ink-primary pl-4 text-[1.0625rem] leading-[1.7] text-ink-primary">
+        {incident.impactSummary}
+      </p>
+    </section>
+  </header>
+
+  <!-- Cases Breakdown -->
+  <section class="mt-16 max-w-[50rem]" aria-labelledby="cases-heading">
+    <h2 id="cases-heading" class="border-b border-hairline-strong pb-2.5 text-[1.5rem] sm:text-[1.75rem] font-bold leading-[1.5] tracking-[0.01em] text-ink-primary">
+      発生事案（<span class="font-mono tabular-nums">{incident.cases.length}</span>件）
+    </h2>
+
+    <div class="mt-10 space-y-14">
+      {incident.cases.map((item, idx) => (
+        <article>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+            <span class="font-mono font-medium tabular-nums text-ink-muted">
+              事案 {String(idx + 1).padStart(2, '0')}
+            </span>
+            <span aria-hidden="true" class="text-hairline-strong">/</span>
+            <time class="font-mono tabular-nums text-ink-secondary">
+              {formatDate(item.date)}
+            </time>
+            <span class="inline-block rounded-sm border border-hairline bg-surface-subtle px-2.5 py-1 leading-none text-ink-secondary">
+              {item.incidentType}
+            </span>
+          </div>
+
+          <h3 class="mt-3 text-[1.25rem] sm:text-[1.375rem] font-bold leading-[1.5] tracking-[0.02em] text-ink-primary">
+            {item.title}
+          </h3>
+
+          <dl class="mt-6 divide-y divide-hairline border-y border-hairline bg-surface">
+            <div class="grid gap-2 px-5 py-5 md:grid-cols-[8.5rem_1fr] md:gap-6">
+              <dt class="text-base font-bold text-ink-secondary">起きたこと</dt>
+              <dd class="max-w-[44rem] text-[1.0625rem] leading-[1.7] text-ink-primary">
+                {item.whatHappened}
+              </dd>
+            </div>
+
+            <div class="grid gap-2 px-5 py-5 md:grid-cols-[8.5rem_1fr] md:gap-6">
+              <dt class="text-base font-bold text-ink-secondary">原因</dt>
+              <dd class="max-w-[44rem] text-[1.0625rem] leading-[1.7] text-ink-primary">
+                {item.cause}
+              </dd>
+            </div>
+
+            <div class="grid gap-2 px-5 py-5 md:grid-cols-[8.5rem_1fr] md:gap-6">
+              <dt class="text-base font-bold text-ink-secondary">対策</dt>
+              <dd class="max-w-[44rem] text-[1.0625rem] leading-[1.7] text-ink-primary">
+                {item.countermeasure}
+              </dd>
+            </div>
+
+            <div class="grid gap-2 bg-surface-subtle px-5 py-4 md:grid-cols-[8.5rem_1fr] md:gap-6">
+              <dt class="text-sm font-bold text-ink-secondary">出典（一次情報）</dt>
+              <dd class="text-sm leading-[1.6]">
+                <a
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-ink-primary underline decoration-hairline-strong underline-offset-[3px] hover:text-accent hover:decoration-accent break-all transition-colors duration-150 ease-out"
+                >
+                  {getHostname(item.sourceUrl)} ({item.sourceUrl})
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Adjacent Organization Navigation -->
+  <nav
+    aria-label="前後の組織"
+    class="mt-16 max-w-[50rem] grid gap-6 border-t border-hairline pt-8 sm:grid-cols-2"
+  >
+    <div>
+      {prevOrg && (
+        <a
+          href={withBase(`/v3/incidents/${prevOrg.id}/`)}
+          class="group inline-block text-base text-ink-secondary hover:text-accent transition-colors duration-150 ease-out"
+        >
+          <span class="block font-mono text-sm text-ink-muted">
+            ← {String(prevOrg.rank).padStart(2, '0')}位
+          </span>
+          <span class="mt-1 block font-bold text-ink-primary underline decoration-hairline-strong underline-offset-[3px] group-hover:text-accent group-hover:decoration-accent">
+            {prevOrg.organization}
+          </span>
+        </a>
+      )}
+    </div>
+
+    <div class="sm:text-right">
+      {nextOrg && (
+        <a
+          href={withBase(`/v3/incidents/${nextOrg.id}/`)}
+          class="group inline-block text-base text-ink-secondary hover:text-accent transition-colors duration-150 ease-out"
+        >
+          <span class="block font-mono text-sm text-ink-muted">
+            {String(nextOrg.rank).padStart(2, '0')}位 →
+          </span>
+          <span class="mt-1 block font-bold text-ink-primary underline decoration-hairline-strong underline-offset-[3px] group-hover:text-accent group-hover:decoration-accent">
+            {nextOrg.organization}
+          </span>
+        </a>
+      )}
+    </div>
+  </nav>
+
+  <div class="mt-10">
+    <a
+      href={withBase(regionAnchor)}
+      class="text-base text-ink-primary underline decoration-hairline-strong underline-offset-[3px] hover:text-accent hover:decoration-accent transition-colors duration-150 ease-out"
+    >
+      ← {regionHeading} 一覧へ戻る
+    </a>
+  </div>
+</BaseLayout>

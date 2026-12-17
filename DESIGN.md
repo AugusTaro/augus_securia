@@ -1,23 +1,23 @@
 ---
 name: "Document-First Anti-AI-Slop Design System (DADS Baseline)"
-version: "0.1.0"
+version: "0.2.0"
 status: "draft-base"
 philosophy: "Document-First / Digital Agency Design System (DADS) Baseline / Subtractive Design"
 target: "Blogs, Technical Archives, Media, Documentation Sites (Astro / SSG / SSR)"
 tokens:
   color:
     canvas:
-      $value: "#fafaf9"
+      $value: "#ffffff"
       $type: "color"
-      $description: "ページ全体の背景色（わずかに温かみのあるオフホワイト、または純白 #ffffff）"
+      $description: "ページ全体の背景色（純白 #ffffff ベース）"
     surface:
       $value: "#ffffff"
       $type: "color"
       $description: "表や区切りブロックの背景面"
     surface-subtle:
-      $value: "#f4f4f2"
+      $value: "#f7f7f7"
       $type: "color"
-      $description: "テーブルヘッダー、引用、コードブロック等の微細な面差"
+      $description: "テーブルヘッダー、引用、コードブロック等の微細な無彩色面差"
     ink-primary:
       $value: "#1a1a1c"
       $type: "color"
@@ -31,30 +31,30 @@ tokens:
       $type: "color"
       $description: "日付・注釈・非活性テキスト（WCAG AA 4.5:1以上を必ず維持）"
     hairline:
-      $value: "#d8d8d4"
+      $value: "#e2e2e2"
       $type: "color"
       $description: "1pxの極細罫線・区切り線（カードや影の代替）"
     hairline-strong:
-      $value: "#a3a39e"
+      $value: "#9e9ea3"
       $type: "color"
       $description: "テーブルヘッダー下線・フォーカス枠の補助線"
     accent:
       $value: "#0031d8"
       $type: "color"
-      $description: "唯一のアクセントカラー（初期値はDADS系ブルー。プロジェクトごとに1色のみ差替可：深緑 #14532d / 紺 / 朱色等）"
+      $description: "唯一のアクセントカラー（通常時は抑え、ホバー・フォーカス・重要アクションに限定使用）"
     accent-hover:
       $value: "#00239c"
       $type: "color"
       $description: "アクセントのホバー・アクティブ状態"
   typography:
     font-sans:
-      $value: "\"IBM Plex Sans JP\", \"BIZ UDPGothic\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", sans-serif"
+      $value: "\"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"BIZ UDPGothic\", \"Yu Gothic\", Meiryo, sans-serif"
       $type: "fontFamily"
-      $description: "本文・見出し用の和文ゴシック体（DADS互換の可読性重視）"
+      $description: "OS標準の和文ゴシック体（Webフォント非依存・老舗技術アーカイブの実務的質感）"
     font-mono:
-      $value: "\"IBM Plex Mono\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace"
+      $value: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"
       $type: "fontFamily"
-      $description: "日付・数値・ID・CVE・コード・スペック表記用の等幅フォント"
+      $description: "OS標準の等幅フォント（日付・数値・ID・CVE・コード表記用）"
     size-body:
       $value: "16px"
       $type: "dimension"
@@ -147,9 +147,15 @@ tokens:
 
 ## 3. タイポグラフィ・日本語組版基準（DADS準拠）
 
-### 3.1 書体選定
-- 書体は **和文ゴシック1書体 ＋ 等幅（Monospace）1書体** の計2書体に厳格制限する（3書体以上の混在禁止）。
-- 欧文に Inter を採用する場合でも、AI典型（太字700＋狭い字間＋紫アクセント）を厳禁とし、ウェイトを抑制してサイズと余白で階層を作る。
+### 3.1 書体選定（脱モダン・実務書体方針）
+- `IBM Plex Sans JP` や `Inter` のような「モダンで幾何学的、線が均一なテック系Webフォント」自体が SaaS / AI 生成テンプレートの記号になりやすいため、原則として**あえてモダンでない実務的・古典的・見慣れた書体**を選ぶ。
+- 書体は **和文1書体（または見出し明朝＋本文ゴシック）＋等幅1書体** に厳格制限する。
+- アーカイブ・ドキュメント用途の推奨パターン（試す順番の目安）:
+  1. **完全OS標準フォント（現行デフォルト・Webフォント読み込みゼロ）**: 読者の端末に馴染みのあるシステムフォントに委ね、老舗技術アーカイブ・Wikipedia 的な安心感と高速表示を両立する。
+     - `--font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;`
+     - `--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;`
+  2. **見出しだけ明朝体 ＋ 本文は素朴なゴシック（新聞・白書・研究アーカイブ感）**: さらに重厚な紙面・台帳感を出したい場合の次手。OS標準明朝（`"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", Georgia, serif`）または `Shippori Mincho` / `Zen Old Mincho` を見出しに限定適用する。
+  3. **BIZ UDPGothic / 游ゴシック主軸（行政白書・印刷マニュアル感）**: 装飾性ゼロのUD書体で DADS ベースラインの誠実な資料感を強調する。
 
 ### 3.2 日本語組版の数値基準
 | 項目 | 基準値・CSS指定 | 意図・注意点 |
@@ -241,14 +247,14 @@ tokens:
   --radius-*: initial;
 
   /* 許可トークンのみ定義 */
-  --color-canvas: #fafaf9;
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f4f4f2;
+  --color-surface-subtle: #f7f7f7;
   --color-ink-primary: #1a1a1c;
   --color-ink-secondary: #4d4d52;
   --color-ink-muted: #6e6e75;
-  --color-hairline: #d8d8d4;
-  --color-hairline-strong: #a3a39e;
+  --color-hairline: #e2e2e2;
+  --color-hairline-strong: #9e9ea3;
   --color-accent: #0031d8;
   --color-accent-hover: #00239c;
 
@@ -256,7 +262,7 @@ tokens:
   --radius-sm: 2px;
   --radius-md: 4px;
 
-  --font-sans: "IBM Plex Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 ```

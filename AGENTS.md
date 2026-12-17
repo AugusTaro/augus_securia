@@ -7,7 +7,7 @@
 ## 1. サイト構成・設計方針
 
 - **フレームワーク:** Astro（SSG `output: 'static'`）
-- **スタイリング:** Tailwind CSS v4（`@tailwindcss/vite` + `@tailwindcss/typography`）。リポジトリルートの [`DESIGN.md`](./DESIGN.md)（Document-First / DADS ベースライン仕様）を厳守し、`@theme` トークンによる物理ロックアウト・左揃えドキュメント構造・1px極細罫線・影なし・角丸最大4px・和文1＋等幅1書体を維持する。デザイン比較用の過去版は `/v1/`・`/v2/` 配下に分離保持する。
+- **スタイリング:** Tailwind CSS v4（`@tailwindcss/vite` + `@tailwindcss/typography`）。リポジトリルートの [`DESIGN.md`](./DESIGN.md)（Document-First / DADS ベースライン仕様）を厳守し、`@theme` トークンによる物理ロックアウト・左揃えドキュメント構造・1px極細罫線・影なし・角丸最大4px・OS標準書体ベースを維持する。デザイン比較用の過去版は `/v1/`・`/v2/`・`/v3/` 配下に分離保持する。
 - **コンテンツ管理:** 完全 Git 管理（CMS 不使用）。`src/content.config.ts` の Zod スキーマで厳格に検証する。
   - **大規模インシデント企業ランキング（ストック型・組織軸）:**
     - 国内 Top 10: `src/content/incidents/domestic.json`
