@@ -6,15 +6,15 @@
   --shadow-*: initial;
   --radius-*: initial;
 
-  /* DADS Baseline semantic tokens */
-  --color-canvas: #fafaf9;
+  /* DADS Baseline semantic tokens — pure white base & minimal monochrome palette */
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f4f4f2;
+  --color-surface-subtle: #f7f7f7;
   --color-ink-primary: #1a1a1c;
   --color-ink-secondary: #4d4d52;
   --color-ink-muted: #6e6e75;
-  --color-hairline: #d8d8d4;
-  --color-hairline-strong: #a3a39e;
+  --color-hairline: #e2e2e2;
+  --color-hairline-strong: #9e9ea3;
   --color-accent: #0031d8;
   --color-accent-hover: #00239c;
 
@@ -135,15 +135,17 @@
 }
 
 .document-prose a {
-  color: var(--color-accent);
+  color: var(--color-ink-primary);
   text-decoration: underline;
+  text-decoration-color: var(--color-hairline-strong);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
-  transition: color 150ms ease-out;
+  transition: color 150ms ease-out, text-decoration-color 150ms ease-out;
 }
 
 .document-prose a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
 }
 
 .document-prose strong {
